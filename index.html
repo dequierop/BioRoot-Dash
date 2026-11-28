@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BioRoot Dash by KruPoy — วิ่งพิชิตรากศัพท์ชีวะ</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#183b37;--muted:#607c70;--leaf:#25785d;--lime:#c9ed8c;--paper:#fffdf3;--pink:#f6a9bd;box-sizing:border-box}
+*{box-sizing:inherit}
+html,body{margin:0;height:100%;background:#dff4d2;color:var(--ink);font-family:Mali,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;pointer-events:none}
+#st{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:15px;color:#184a3b;text-shadow:0 1px 0 #fff}
+#st span{border:1px solid rgba(38,120,93,.12);background:rgba(255,253,243,.88);border-radius:999px;padding:6px 12px;box-shadow:0 4px 12px rgba(34,86,62,.08)}
+#h{color:#df6480;letter-spacing:2px}#k{color:#ad7016}
+#a{color:#257bb5;font-weight:800}#a:empty{display:none}
+#musicBtn{position:fixed;right:16px;bottom:16px;z-index:10;margin:0;padding:8px 14px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(24,72,70,.88);color:#fff;font:600 14px Mali,sans-serif;box-shadow:0 4px 14px rgba(18,55,49,.24);touch-action:manipulation}
+#q{max-width:720px;margin:12px auto 0;background:rgba(255,253,243,.97);border:2px solid #83bf88;border-radius:22px;padding:13px 18px;text-align:center;font-weight:800;font-size:clamp(18px,3vw,26px);line-height:1.35;color:#24493e;box-shadow:0 7px 0 rgba(62,133,91,.13),0 16px 34px rgba(41,89,61,.12)}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(18,59,47,.38);backdrop-filter:blur(5px);padding:18px;overflow:auto}
+#ov.cover-menu{background:rgba(7,34,46,.12);backdrop-filter:none}
+#ov.cover-menu .card{background:rgba(13,55,68,.66);border-color:rgba(255,255,255,.62);box-shadow:0 22px 70px rgba(9,34,41,.3),inset 0 0 0 1px rgba(255,255,255,.15);backdrop-filter:blur(3px)}
+#ov.cover-menu .card:before{color:#ffe187}
+#ov.cover-menu h1{color:#fff3c5;text-shadow:0 2px 9px rgba(14,45,51,.55)}
+#ov.cover-menu p,#ov.cover-menu .name-label{color:#f5fff5}
+#ov.cover-menu .en-title{color:#ffc45e}
+#ov.cover-menu .credit{color:#fff0be!important}
+.card{position:relative;background:var(--paper);border:2px solid rgba(255,255,255,.9);border-radius:30px;padding:28px 26px 25px;max-width:460px;width:100%;text-align:center;max-height:92%;overflow:auto;box-shadow:0 22px 70px rgba(23,73,55,.24),inset 0 0 0 1px rgba(92,156,103,.13)}
+.card:before{content:"✿  ❋  ✿";display:block;color:#78b77c;letter-spacing:9px;font-size:17px;margin:0 0 10px}
+h1{margin:0 0 4px;font-size:clamp(26px,6vw,36px);line-height:1.18;color:#236c51;font-weight:800}
+.en-title{margin:0 0 9px;color:#ee8a45;font-size:15px;font-weight:700;letter-spacing:1.4px}
+p{margin:8px 0;color:#647d6e;font-size:15px;line-height:1.6}
+button{margin-top:12px;font:700 18px Mali,sans-serif;background:linear-gradient(180deg,#a8da72,#7ebd58);color:#174533;border:0;border-radius:16px;padding:12px 25px;box-shadow:0 5px 0 #57964d,0 9px 18px rgba(64,132,72,.18);cursor:pointer;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.04);transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:0 2px 0 #57964d}
+button:focus-visible{outline:3px solid #e998b0;outline-offset:3px}
+ul{text-align:left;padding:10px 14px 10px 32px;font-size:14px;color:#405e50;margin:8px 0;background:#f1f7e8;border-radius:15px;line-height:1.8}
+button:disabled{background:#e5e9df;box-shadow:0 4px 0 #cad1c4;color:#94a39a;cursor:not-allowed}
+.sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.it{background:#f4f8e9;border:2px solid #e2eccf;border-radius:20px;padding:10px;font-size:14px;font-weight:700;color:#355c48;box-shadow:0 3px 8px rgba(59,102,68,.05)}
+.it.on{border-color:#88c66e;background:#ecf7dc}
+.it canvas{position:static;inset:auto;width:72px;height:72px}
+.it button{margin:7px 0 0;padding:7px 14px;font-size:14px;border-radius:12px}
+.hero{display:block;width:150px;height:220px;object-fit:contain;margin:-4px auto 2px;border-radius:14px;filter:drop-shadow(0 8px 5px rgba(45,70,80,.18))}
+.name-label{display:block;text-align:left;max-width:300px;margin:8px auto 0;color:#426655;font-size:14px;font-weight:700}
+#playerName{display:block;width:100%;margin-top:5px;padding:10px 14px;border:2px solid #a7cf8c;border-radius:14px;background:#fff;color:#294d3d;font:600 17px Mali,sans-serif;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#playerName:focus{border-color:#ed9b58;box-shadow:0 0 0 3px rgba(237,155,88,.18)}
+.credit{margin-top:8px!important;color:#a0705c!important;font-size:13px!important;font-weight:700;letter-spacing:.5px}
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:430px;margin:9px auto}
+.char-option{min-width:0;margin:0;padding:7px 4px;background:rgba(31,91,92,.54);color:#fff;border:2px solid rgba(255,255,255,.52);border-radius:16px;box-shadow:none;font-size:13px;line-height:1.25}
+.char-option img{display:block;width:62px;height:74px;object-fit:contain;margin:0 auto 3px}
+.char-option.selected{border-color:#ffe187;background:rgba(255,219,104,.25);box-shadow:0 0 0 2px rgba(255,225,135,.2)}
+.char-option:hover{transform:translateY(-1px);filter:brightness(1.06)}
+@media(max-width:520px){#hud{padding-left:10px;padding-right:10px}#st{font-size:13px}#st span{padding:5px 9px}#q{margin-top:9px;padding:11px 12px;border-radius:18px}.card{padding:23px 17px 20px;border-radius:25px}.sh{gap:8px}.it{padding:8px}}
+@media(max-height:600px){.card{padding:16px 20px}.card:before{margin-bottom:3px}.card h1{font-size:26px}.card p{margin:4px 0}.card button{margin-top:8px;padding:9px 19px}.card .hero{width:82px;height:88px;margin:0 auto}.sh{margin-top:7px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="st"><span id="h"></span><span id="s"></span><span id="a"></span><span id="k"></span></div><div id="q"></div></div>
+<div id="ov"></div>
+<button id="musicBtn" type="button" onclick="toggleMusic()">♫ เพลง: ปิด</button>
+<script>
+const D=`a-/an-|ไม่, ไม่มี|Asexual|การสืบพันธุ์แบบไม่อาศัยเพศ
+auto-|ตัวเอง|Autotroph|สิ่งมีชีวิตที่สร้างอาหารเองได้
+hetero-|ต่างกัน, อื่นๆ|Heterotroph|สิ่งมีชีวิตที่สร้างอาหารเองไม่ได้
+homo-|เหมือนกัน|Homozygous|ลักษณะพันธุ์แท้
+endo-|ข้างใน, ภายใน|Endotherm|สัตว์เลือดอุ่น
+exo-|ข้างนอก, ภายนอก|Exoskeleton|โครงร่างแข็งภายนอก
+micro-|เล็ก|Microscope|กล้องจุลทรรศน์
+sym-|ร่วมกัน, ด้วยกัน|Symbiosis|ภาวะการอยู่ร่วมกัน
+-ase|เอนไซม์|Amylase|เอนไซม์ย่อยแป้ง
+-ose|น้ำตาล|Glucose|น้ำตาลกลูโคส
+-cide|การฆ่า, ทำให้ตาย|Pesticide|ยาฆ่าแมลง
+-itis|การอักเสบ|Appendicitis|ไส้ติ่งอักเสบ
+-logy|ศาสตร์, การศึกษา|Biology|ชีววิทยา
+-oma|เนื้องอก, บวม|Carcinoma|มะเร็งเนื้อเยื่อบุผิว
+mono-|หนึ่ง, เดี่ยว|Monosaccharide|น้ำตาลโมเลกุลเดี่ยว
+di-|สอง, คู่|Disaccharide|น้ำตาลโมเลกุลคู่
+tri-|สาม|Tricuspid|ลิ้นหัวใจ 3 แฉก
+tetra-|สี่|Tetrapod|สัตว์มีขา 4 ข้าง
+penta-|ห้า|Pentose|น้ำตาลคาร์บอน 5 อะตอม
+hexa-|หก|Hexose|น้ำตาลคาร์บอน 6 อะตอม
+poly-|มาก, หลาย|Polymer|พอลิเมอร์
+oligo-|น้อย, เล็กน้อย|Oligosaccharide|น้ำตาลโมเลกุลสั้น
+intra-|ภายในเซลล์|Intracellular|ภายในเซลล์
+inter-|ระหว่าง|Intercellular|ระหว่างเซลล์
+epi-|บน, เหนือ, ผิว|Epidermis|ชั้นหนังกำพร้า
+hypo-|ใต้, ต่ำกว่า|Hypotonic|สารละลายเข้มข้นต่ำกว่า
+hyper-|เหนือ, สูงกว่า, มากเกิน|Hypertonic|สารละลายเข้มข้นสูงกว่า
+peri-|รอบๆ|Pericardium|เยื่อหุ้มหัวใจ
+meso-|ตรงกลาง|Mesophyll|ชั้นเนื้อใบตรงกลาง
+trans-|ข้าม, ทะลุผ่าน|Transpiration|การคายน้ำ
+chromo-|สี|Chromosome|โครโมโซม (ติดสีง่าย)
+chloro-|สีเขียว|Chloroplast|คลอโรพลาสต์
+erythro-|สีแดง|Erythrocyte|เซลล์เม็ดเลือดแดง
+leuko-|สีขาว, ไม่มีสี|Leukocyte|เซลล์เม็ดเลือดขาว
+melano-|สีดำ, สีคล้ำ|Melanin|เม็ดสีเมลานิน
+xantho-|สีเหลือง|Xanthophyll|รงควัตถุสีเหลือง
+cardio-|หัวใจ|Cardiac muscle|กล้ามเนื้อหัวใจ
+hepato-|ตับ|Hepatitis|โรคตับอักเสบ
+nephro-|ไต|Nephron|หน่วยไต
+pulmo-|ปอด, อากาศ|Pulmonary vein|หลอดเลือดดำจากปอด
+gastro-|กระเพาะอาหาร|Gastric juice|น้ำย่อยในกระเพาะ
+entero-|ลำไส้|Enterokinase|เอนไซม์ในลำไส้เล็ก
+neuro-|เส้นประสาท|Neuron|เซลล์ประสาท
+osteo-|กระดูก|Osteocyte|เซลล์กระดูก
+chondro-|กระดูกอ่อน|Chondrocyte|เซลล์กระดูกอ่อน
+myo-|กล้ามเนื้อ|Myofibril|เส้นใยกล้ามเนื้อ
+hemo-|เลือด|Hemoglobin|ฮีโมโกลบิน
+angio-|หลอดเลือด, ท่อลำเลียง|Angiosperm|พืชดอก
+cephalo-|หัว|Cephalization|การรวมกลุ่มประสาทที่หัว
+pod-|เท้า, ขา|Pseudopodium|เท้าเทียม
+phyto-|พืช|Phytoplankton|แพลงก์ตอนพืช
+phyll-|ใบไม้|Chlorophyll|สารสีเขียวในใบไม้
+rhizo-|ราก|Rhizoid|ไรซอยด์
+gymno-|เปลือย, เปล่า|Gymnosperm|พืชเมล็ดเปลือย
+karyo-|นิวเคลียส|Eukaryote|มีเยื่อหุ้มนิวเคลียส
+cyto-|เซลล์|Cytoplasm|ไซโทพลาซึม
+blast-|เซลล์ตัวอ่อน, การสร้าง|Osteoblast|เซลล์สร้างกระดูก
+clast-|การทำลาย, สลาย|Osteoclast|เซลล์สลายกระดูก
+phago-|การกิน|Phagocytosis|การกินของเซลล์
+hydro-|น้ำ|Hydrolysis|การสลายด้วยน้ำ
+lipo-|ไขมัน|Lipase|เอนไซม์ย่อยไขมัน
+glyco-|น้ำตาล, หวาน|Glycolysis|กระบวนการสลายกลูโคส
+proteo-|โปรตีน|Protease|เอนไซม์ย่อยโปรตีน
+thermo-|ความร้อน, อุณหภูมิ|Thermoregulation|การรักษาดุลยภาพอุณหภูมิ
+photo-|แสง|Photosynthesis|การสังเคราะห์ด้วยแสง
+chemo-|สารเคมี|Chemosynthesis|การสังเคราะห์ด้วยเคมี
+aero-|อากาศ, ออกซิเจน|Aerobic respiration|การหายใจใช้ออกซิเจน
+amphi-|สองด้าน, สองอย่าง|Amphibian|สัตว์สะเทินน้ำสะเทินบก
+brady-|ช้า|Bradycardia|หัวใจเต้นช้าผิดปกติ
+tachy-|เร็ว|Tachycardia|หัวใจเต้นเร็วผิดปกติ
+iso-|เท่ากัน|Isotonic|สารละลายเข้มข้นเท่ากัน
+morpho-|รูปร่าง, โครงสร้าง|Metamorphosis|การเปลี่ยนแปลงรูปร่างสัตว์
+pachy-|หนา|Pachytene|ระยะแพคีทีนในไมโอซิส
+sclero-|แข็ง|Sclerenchyma|เนื้อเยื่อพืชผนังหนาแข็ง
+steno-|แคบ|Stenohaline|ทนความเค็มเปลี่ยนแปลงได้แคบ
+eury-|กว้าง|Euryhaline|ทนความเค็มเปลี่ยนแปลงได้กว้าง
+strepto-|บิดเป็นเกลียว, ต่อเป็นสาย|Streptococcus|แบคทีเรียกลมต่อเป็นสาย
+staphylo-|พวงองุ่น|Staphylococcus|แบคทีเรียกลมเกาะกลุ่มคล้ายพวงองุ่น`.split("\n").map(l=>{const a=l.split("|");return{r:a[0],m:a[1],e:a[2],t:a[3]}});
+const cv=document.getElementById("c"),x=cv.getContext("2d"),$=id=>document.getElementById(id);
+const townBg=new Image(),coverArt=new Image(),runnerMotion3D=new Image(),wizard3DFront=new Image(),mushroom3DFront=new Image(),drop3DFront=new Image();
+townBg.src="scene-3d.png";
+coverArt.src="scene-3d.png";
+runnerMotion3D.src="runner-motion-3d.png";
+wizard3DFront.src="wizard3d-front.png";mushroom3DFront.src="mushroom3d-front.png";drop3DFront.src="drop3d-front.png";
+const CHARS=[{name:"ภูตพ่อมด",run:runnerMotion3D,icon:"wizard3d-front.png"},{name:"น้องเห็ด",run:runnerMotion3D,icon:"mushroom3d-front.png"},{name:"น้องหยดน้ำ",run:runnerMotion3D,icon:"drop3d-front.png"}];
+let W,H;
+function rs(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener("resize",rs);rs();
+let st="menu",score=0,lives=3,maxLives=5,shield=0,streak=0,best=0,g=null,lane=1,lx=1,miss=[],fb=0,fbOK=true,fbT="",tm=0,n=0,dist=0,bd=0,run=0,sp=.2,jump=0,pickupHinted=false,hazardHinted=false,playerName="",charCur=0;
+let audioCtx=null,musicTimer=null,musicOn=false,musicStep=0;
+function playTone(freq,when,duration,wave,volume){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.025);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.03)}
+function musicTick(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime,melody=[72,76,79,76,74,79,83,79,72,76,81,79,76,74,71,74,79,83,84,83,79,76,74,76,72,76,79,83,79,76,74,72],note=melody[musicStep%melody.length];playTone(440*Math.pow(2,(note-69)/12),now,.27,"triangle",.045);if(musicStep%4===0){const chords=[[48,55,60],[45,52,57],[41,48,53],[43,50,55]][Math.floor(musicStep/4)%4];for(const n of chords)playTone(440*Math.pow(2,(n-69)/12),now,1.25,"sine",.018)}musicStep++}
+async function toggleMusic(){try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC()}if(musicOn){musicOn=false;clearInterval(musicTimer);musicTimer=null}else{await audioCtx.resume();musicOn=true;musicStep=0;musicTick();musicTimer=setInterval(musicTick,320)}$("musicBtn").textContent=musicOn?"♫ เพลง: เปิด":"♫ เพลง: ปิด"}catch(e){$("musicBtn").textContent="♫ เปิดเพลงไม่ได้"}}
+const SV="rootSave3";
+try{const old=JSON.parse(localStorage.getItem("rootSave2")||"{}");const v=JSON.parse(localStorage.getItem(SV)||"null")||old;best=v.b||0;bd=v.d||0;playerName=v.p||"";charCur=Number.isInteger(v.charCur)&&v.charCur>=0&&v.charCur<CHARS.length?v.charCur:0}catch(e){}
+const save=()=>{try{localStorage.setItem(SV,JSON.stringify({b:best,d:bd,p:playerName,charCur}))}catch(e){}};
+const pick=a=>a[Math.random()*a.length|0];
+function mk(){
+  const it=pick(D),mode=Math.random()*3|0;let q,ans,pool;
+  if(mode==0){q="“"+it.r+"” แปลว่าอะไร?";ans=it.m;pool=D.map(o=>o.m)}
+  else if(mode==1){q="ความหมาย “"+it.m+"” คือรากศัพท์ใด?";ans=it.r;pool=D.map(o=>o.r)}
+  else{q=it.e+" แปลว่า?";ans=it.t;pool=D.map(o=>o.t)}
+  const w=new Set();while(w.size<2){const p=pick(pool);if(p!=ans)w.add(p)}
+  const o=[...w],ci=Math.random()*3|0;o.splice(ci,0,ans);
+  const pickup=Math.random()<.32?{type:Math.random()<.5?"shield":"heart",lane:Math.random()*3|0,t:0,airborne:Math.random()<.35}:null;
+  let hazard=null;if(Math.random()<Math.min(.9,.48+dist/4500)){if(dist>700&&Math.random()<.38){const safe=Math.random()*3|0;hazard={lanes:[0,1,2].filter(i=>i!==safe),t:0}}else hazard={lanes:[Math.random()*3|0],t:0}}
+  g={o,ci,t:0,it,question:q,pickup,hazard,phase:pickup?"pickup":hazard?"obstacle":"quiz"};
+  let hint="";if(pickup&&!pickupHinted){hint="เก็บไอเทมในเลนให้ทัน · ไอเทมลอยสูงต้องกระโดด";pickupHinted=true}else if(hazard&&!hazardHinted){hint="ระวังสิ่งกีดขวาง! เปลี่ยนเลนหรือกระโดด Space / ↑";hazardHinted=true}$("q").textContent=q;if(hint){fb=3;fbT=hint;fbOK=true}
+}
+function start(){const nameField=$("playerName");if(nameField)playerName=nameField.value.trim();if(!playerName){if(nameField){nameField.focus();nameField.style.borderColor="#e26d68"}return}save();$("ov").classList.remove("cover-menu");score=0;lives=3;shield=0;streak=0;lane=1;lx=1;miss=[];fb=0;n=0;dist=0;sp=.34;jump=0;pickupHinted=false;hazardHinted=false;st="play";$("ov").style.display="none";mk()}
+function over(){
+  st="over";const nb=dist>bd;if(nb)bd=dist;if(score>best)best=score;save();$("ov").style.display="flex";
+  $("ov").innerHTML='<div class="card"><h1>วิ่งได้ '+Math.floor(dist)+' ม. '+(nb?"🎉":"")+'</h1><p>ไกลสุด '+Math.floor(bd)+' ม. · คะแนน '+score+'</p>'+(miss.length?'<p>คำที่ควรทบทวน</p><ul>'+miss.slice(0,10).map(m=>"<li><b>"+m.r+"</b> = "+m.m+" ("+m.e+")</li>").join("")+'</ul>':'<p>ตอบถูกหมดเลย!</p>')+'<button onclick="start()">เล่นอีกครั้ง</button><button onclick="menu()">เปลี่ยนตัวละคร</button></div>';
+}
+function selectChar(i){if(i<0||i>=CHARS.length)return;charCur=i;save();CHARS.forEach((c,j)=>{const b=$("char"+j);if(b)b.classList.toggle("selected",j===i)})}
+function menu(){
+  $("ov").classList.add("cover-menu");$("ov").style.display="flex";
+  let roster='<div class="roster">';CHARS.forEach((c,i)=>{roster+='<button type="button" id="char'+i+'" class="char-option'+(charCur===i?' selected':'')+'" onclick="selectChar('+i+')"><img src="'+c.icon+'" alt=""><span>'+c.name+'</span></button>'});roster+='</div>';
+  const safeName=playerName.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  $("ov").innerHTML='<div class="card"><h1>วิ่งพิชิตรากศัพท์ชีวะ</h1><div class="en-title">BioRoot Dash by KruPoy</div><p>เลือกเพื่อนร่วมทาง แล้ววิ่งเก็บของก่อนเข้าสู่คำถาม!</p>'+roster+'<label class="name-label" for="playerName">ชื่อนักวิ่ง<input id="playerName" maxlength="20" autocomplete="name" placeholder="พิมพ์ชื่อของคุณ" value="'+safeName+'" oninput="playerName=this.value" onkeydown="if(event.key===\'Enter\')start()"></label><p>เก็บโล่กันพลาดได้ 1 ครั้ง · เก็บหัวใจเพิ่มชีวิตได้ถึง 5 ดวง</p><p>← → เปลี่ยนเลน · Space/↑ หรือปัดขึ้นเพื่อกระโดด</p><p>ไกลสุด '+Math.floor(bd)+' ม.</p><button onclick="start()">เริ่มวิ่ง</button><p class="credit">พัฒนาโดยครูภัทรกันย์ กิติยศ</p></div>';
+}
+const mv=d=>{lane=Math.max(0,Math.min(2,lane+d))};let sx=0,sy=0;
+function doJump(){if(st==="play"&&jump<=0)jump=.5}
+addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY});
+addEventListener("pointerup",e=>{if(st!=="play")return;const d=e.clientX-sx,dy=e.clientY-sy;if(dy< -35){doJump();return}mv(Math.abs(d)>35?(d>0?1:-1):(e.clientX>W/2?1:-1))});
+addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="a")mv(-1);if(e.key==="ArrowRight"||e.key==="d")mv(1);if(e.key==="ArrowUp"||e.key===" "||e.key==="w"){e.preventDefault();doJump()}});
+function upd(dt){
+  tm+=dt;if(st!=="play")return;lx+=(lane-lx)*Math.min(1,dt*14);if(fb>0)fb-=dt;if(jump>0)jump=Math.max(0,jump-dt);
+  sp=Math.min(.34,.20+dist/5000);
+  if(g.phase==="pickup"){
+    const pickupPace=Math.min(.48,.30+dist/9000);g.pickup.t+=dt*pickupPace;dist+=dt*pickupPace*24;
+    if(g.pickup.t>=1){let got=lane===g.pickup.lane&&(!g.pickup.airborne||jump>.08),reward="";if(got){if(g.pickup.type==="shield"){shield=1;reward="เก็บโล่ได้! กันคำตอบผิดได้ 1 ครั้ง"}else if(lives<maxLives){lives++;reward="เก็บหัวใจได้! เพิ่มชีวิต 1 ดวง"}else{score+=5;reward="หัวใจเต็มแล้ว รับโบนัส 5 คะแนน"}}else reward="ไอเทมหลุดมือ! ระวังครั้งหน้านะ";fb=1.4;fbOK=got;fbT=(got?"✨ ":"○ ")+reward;if(g.hazard){g.phase="obstacle";g.hazard.t=0;if(!hazardHinted){fb=3;fbT="ระวังสิ่งกีดขวาง! เปลี่ยนเลนหรือกระโดด Space / ↑";fbOK=true;hazardHinted=true}}else g.phase="quiz";g.t=0}
+    return;
+  }
+  if(g.phase==="obstacle"){const pace=Math.min(.88,.55+dist/6500);g.hazard.t+=dt*pace;dist+=dt*pace*24;if(g.hazard.t>=1){if(g.hazard.lanes.includes(lane)&&jump<=.08){if(shield){shield=0;fbT="🛡️ โล่ช่วยกันอุปสรรคไว้!";fbOK=true}else{lives--;fbT="ชนสิ่งกีดขวาง! เสียหัวใจ 1 ดวง";fbOK=false}fb=1.5;if(lives<=0){over();return}}g.phase="quiz";g.t=0}return}
+  const quizPace=Math.min(.40,.24+dist/12000);g.t+=dt*quizPace;dist+=dt*quizPace*24;
+  if(g.t>=1){
+    const ok=lane===g.ci;let reward="";
+    if(ok){score+=10+Math.min(streak,10)*2;streak++}
+    else{streak=0;if(shield){shield=0;reward=" · โล่ช่วยป้องกันไว้!"}else lives--;if(!miss.includes(g.it))miss.push(g.it)}
+    fb=2.2;fbOK=ok;fbT=(ok?"✓ ":"✗ ")+g.it.r+" = "+g.it.m+" · "+g.it.e+" = "+g.it.t+reward;n++;save();if(lives<=0){over();return}mk();
+  }
+}
+const hy=()=>H*.32,py=()=>H*.8,lw=t=>W*(.03+.27*t),Y=t=>hy()+(py()-hy())*t;
+function wrap(s,mw){
+  const L=[],ws=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter("th",{granularity:"word"}):null,gs=typeof Intl!=="undefined"&&Intl.Segmenter?new Intl.Segmenter("th",{granularity:"grapheme"}):null,parts=ws?Array.from(ws.segment(s),v=>v.segment):Array.from(s);let line="";
+  const flush=()=>{if(line.trim())L.push(line.trim());line=""};
+  for(const part of parts){if(/^\s+$/.test(part)){if(line&&!line.endsWith(" "))line+=" ";continue}const candidate=line+part;if(x.measureText(candidate).width<=mw){line=candidate;continue}if(line.trim())flush();if(x.measureText(part).width<=mw){line=part;continue}const units=gs?Array.from(gs.segment(part),v=>v.segment):Array.from(part);for(const u of units){if(line&&x.measureText(line+u).width>mw)flush();line+=u}}
+  flush();return L.length?L:[""]
+}
+function draw(){
+  const h=hy(),p=py(),tb=(H-h)/(p-h),bg=st==="menu"&&coverArt.complete&&coverArt.naturalWidth?coverArt:townBg;
+  if(bg.complete&&bg.naturalWidth){const scale=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),bw=bg.naturalWidth*scale,bh=bg.naturalHeight*scale;x.drawImage(bg,(W-bw)/2,(H-bh)/2,bw,bh)}else{x.fillStyle="#32b8ed";x.fillRect(0,0,W,H)}
+  if(st!=="menu"){
+    x.fillStyle="#efbd69";x.beginPath();x.moveTo(W/2-1.5*lw(0),h);x.lineTo(W/2+1.5*lw(0),h);x.lineTo(W/2+1.5*lw(tb),H);x.lineTo(W/2-1.5*lw(tb),H);x.closePath();x.fill();
+    x.strokeStyle="rgba(255,250,226,.78)";x.lineWidth=2;for(const k of [-1.5,-.5,.5,1.5]){x.beginPath();x.moveTo(W/2+k*lw(0),h);x.lineTo(W/2+k*lw(tb),H);x.stroke()}
+    x.strokeStyle="rgba(177,119,47,.2)";for(let i=0;i<10;i++){const t=Math.pow(((i+(tm*2)%1)/10),2)*tb,y=Y(t);x.beginPath();x.moveTo(W/2-1.5*lw(t),y);x.lineTo(W/2+1.5*lw(t),y);x.stroke()}
+  }
+  if(g&&st==="play"){
+    if(g.phase==="pickup"){
+      const t=g.pickup.t,s=lw(t),yb=Y(t)-(g.pickup.airborne?s*.42:0),cx=W/2+(g.pickup.lane-1)*s,r=Math.max(14,s*.19),color=g.pickup.type==="shield"?"#70d8ef":"#f08caf";
+      x.globalAlpha=.35+.18*Math.sin(tm*10);x.fillStyle=color;x.beginPath();x.arc(cx,yb-r*.35,r*1.5,0,Math.PI*2);x.fill();x.globalAlpha=1;
+      x.fillStyle="rgba(255,255,255,.96)";x.beginPath();x.arc(cx,yb-r*.35,r,0,Math.PI*2);x.fill();x.fillStyle=color;x.font="700 "+Math.max(16,r*1.2)+"px Mali,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(g.pickup.type==="shield"?"🛡️":"♥",cx,yb-r*.35);
+    }else if(g.phase==="obstacle"){
+      const t=g.hazard.t,s=lw(t),yb=Y(t),ow=s*.72,oh=s*.38;
+      for(const laneId of g.hazard.lanes){const cx=W/2+(laneId-1)*s;x.fillStyle="rgba(54,51,48,.24)";x.beginPath();x.ellipse(cx,yb,ow*.72,oh*.22,0,0,Math.PI*2);x.fill();x.fillStyle="#78513d";x.beginPath();x.moveTo(cx-ow/2,yb);x.quadraticCurveTo(cx-ow*.48,yb-oh,cx,yb-oh*.88);x.quadraticCurveTo(cx+ow*.48,yb-oh,cx+ow/2,yb);x.closePath();x.fill();x.fillStyle="#a87550";x.beginPath();x.ellipse(cx-ow*.12,yb-oh*.68,ow*.17,oh*.11,-.25,0,Math.PI*2);x.fill()}
+    }else{
+      const t=g.t,s=lw(t),yb=Y(t),bw=s*.92,bh=s*.8;x.font="700 "+Math.max(7,s*.115)+"px Mali,sans-serif";x.textAlign="center";x.textBaseline="middle";
+      for(let i=0;i<3;i++){const cx=W/2+(i-1)*s;x.fillStyle=["#ffd1b8","#c8dbfa","#d1edaa"][i];x.beginPath();x.roundRect(cx-bw/2,yb-bh,bw,bh,s*.08);x.fill();x.strokeStyle="rgba(255,255,255,.95)";x.lineWidth=Math.max(1,s*.025);x.stroke();x.fillStyle="rgba(255,255,255,.55)";x.beginPath();x.roundRect(cx-bw*.38,yb-bh*.88,bw*.76,bh*.13,s*.05);x.fill();x.fillStyle="#4a3a5c";const lines=wrap(g.o[i],bw*.88),fs=Math.max(7,s*.115);lines.forEach((line,j)=>x.fillText(line,cx,yb-bh/2+(j-(lines.length-1)/2)*fs*1.2))}
+    }
+  }
+  const s=lw(1),rx=W/2+(lx-1)*s,r=s*.2,runPhase=tm*15,bounce=Math.abs(Math.sin(runPhase))*r*.32,jumpLift=jump>0?Math.sin(((.5-jump)/.5)*Math.PI)*r*2.5:0,lean=Math.sin(runPhase)*.035;
+  if(st!=="menu"){
+    x.fillStyle="rgba(72,77,56,.28)";x.beginPath();x.ellipse(rx,p+r*.92,r*(1.05+bounce/r*.18)*(1-jumpLift/(r*8)),r*.24,0,0,7);x.fill();
+    const runner=CHARS[charCur].run;if(runner.complete&&runner.naturalWidth){const cw=r*2.25,hh=r*3.05,frame=Math.floor(tm*5)%2;x.save();x.translate(rx,p-hh/2+r*.45-bounce-jumpLift);x.rotate(lean);x.scale(1+Math.sin(runPhase)*.018,1-Math.abs(Math.sin(runPhase))*.025);x.drawImage(runner,charCur*512,frame*512,512,512,-cw/2,-hh/2,cw,hh);x.restore()}else{x.fillStyle="#f3cf73";x.beginPath();x.arc(rx,p-r-jumpLift,r,0,Math.PI*2);x.fill()}
+    if(shield&&st==="play"){x.strokeStyle="rgba(115,224,255,.9)";x.lineWidth=Math.max(2,r*.12);x.beginPath();x.ellipse(rx,p-r*.6,r*1.05,r*1.35,0,0,Math.PI*2);x.stroke()}
+  }
+  if(fb>0&&st==="play"){x.font="500 "+Math.min(13,W*.034)+"px Mali,sans-serif";x.textAlign="center";x.textBaseline="middle";const lines=wrap(fbT,W*.88),y0=H-56-(lines.length-1)*8;x.globalAlpha=Math.min(1,fb)*.85;x.fillStyle="rgba(255,253,243,.94)";x.beginPath();x.roundRect(W*.04,y0-14,W*.92,lines.length*16+12,10);x.fill();x.fillStyle=fbOK?"#16a34a":"#e11d48";lines.forEach((line,j)=>x.fillText(line,W/2,y0+j*16));x.globalAlpha=1}
+  $("h").textContent=st==="play"?"♥".repeat(Math.max(0,lives))+"♡".repeat(Math.max(0,maxLives-lives)):"";$("s").textContent=st==="play"?Math.floor(dist)+" ม.":"";$("a").textContent=st==="play"&&shield?"🛡️ โล่":"";$("k").textContent=st==="play"&&streak>1?"🔥 x"+streak:"";
+}
+menu();let last=performance.now();(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;upd(dt);draw();requestAnimationFrame(loop)})(last);
+</script></body></html>
+
+
+
